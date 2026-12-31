@@ -35,8 +35,9 @@ export interface CaseStudy {
   title: string;
   lede: string;
   tags: string[];
-  meta: { role: string; team: string; timeline: string; tools: string };
+  meta: { role: string; team?: string; timeline: string; tools: string };
   heroImage?: string;
+  heroImageAlt?: string;
   sections: Section[];
   next: string; // slug of the next case study
 }
@@ -47,7 +48,7 @@ export interface Project {
   summary: string;
   tags: { label: string; variant: 'accent' | 'plain' }[];
   role: string;
-  team: string;
+  team?: string;
   timeline: string;
   tint: Tint;
   thumb: { kind: 'browser'; image: string; alt: string } | { kind: 'screens'; images: { image: string; alt: string }[] };
