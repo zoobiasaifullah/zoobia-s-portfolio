@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
 import CaseBlock from '../../components/CaseBlock.astro';
 import ResearchSection from '../../components/ResearchSection.astro';
 import Footer from '../../components/Footer.astro';
@@ -19,7 +20,7 @@ const meta = [
   ['Team', cs.meta.team],
   ['Timeline', cs.meta.timeline],
   ['Tools', cs.meta.tools],
-];
+].filter(([, v]) => v);
 ---
 
 <Base title={`${cs.title} · Zoobia Saifullah`} description={cs.lede} active="case">
@@ -38,6 +39,14 @@ const meta = [
         </dl>
       </div>
     </header>
+
+    {
+      cs.heroImage && (
+        <div class="container shot">
+          <Media name={cs.heroImage} alt={cs.heroImageAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width: 768px) 640px, 92vw" loading="eager" />
+        </div>
+      )
+    }
 
     {
       cs.sections.map((s) => (
@@ -82,6 +91,9 @@ const meta = [
   .meta { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 16px 48px; margin: 12px 0 0; }
   .meta div { display: flex; flex-direction: column; gap: 2px; }
   .meta dd { margin: 0; }
+
+  .shot { padding-top: 48px; }
+  .shot :global(.media) { max-width: 640px; margin-inline: auto; border: 1px solid var(--border); border-radius: var(--radius-tile); }
 
   .sec { padding-block: 40px; }
   .sec:first-of-type { padding-top: 72px; }
