@@ -3,6 +3,24 @@ import type { Project } from './types';
 // Homepage cards + "Next case study" blocks. Order = order on the page.
 export const projects: Project[] = [
   {
+    slug: 'k2-practice-games',
+    title: 'Designing for connection in early digital learning',
+    summary:
+      'A post-release study with K–2 teachers on how a practice feature fits into the school day, and what would help teachers use it more often.',
+    tags: [{ label: 'UX research · EdTech', variant: 'accent' }],
+    role: 'UX Research Intern, Amplify',
+    timeline: '4 weeks',
+    tint: 'blue',
+    thumb: {
+      kind: 'browser',
+      image: 'amplify-thumbnail-goblin',
+      alt: 'Practice game screen with a friendly goblin character and letters on slices of toast',
+    },
+    nextTitle: 'How might we design for connection in early digital learning?',
+    nextSummary:
+      'A post-release study with K–2 teachers on how a practice feature fits into the school day.',
+  },
+  {
     slug: 'lyra',
     title: 'Lyra',
     summary:
