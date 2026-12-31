@@ -22,7 +22,7 @@ const { project: p, featured = false, index = 0 } = Astro.props;
         ) : (
           <div class="window__screens">
             {p.thumb.images.map((s) => (
-              <div class="screen"><Media name={s.image} alt={s.alt} widths={[160, 320]} sizes="100px" position="center top" /></div>
+              <div class:list={['screen', { 'screen--zoom': s.zoom }]} style={s.zoom ? `--zoom:${s.zoom}` : undefined}><Media name={s.image} alt={s.alt} widths={[160, 320]} sizes="100px" position="center top" /></div>
             ))}
           </div>
         )
@@ -80,6 +80,9 @@ const { project: p, featured = false, index = 0 } = Astro.props;
     background: var(--surface-alt); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.1);
   }
   .screen :global(.media) { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  /* Long page exports: white page behind the image, zoomed a touch so the crop ends right at the nav bar. */
+  .screen--zoom { background: #fff; }
+  .screen--zoom :global(.media) { background: #fff; transform: scale(var(--zoom)); transform-origin: center top; }
   .project--featured .screen { flex-basis: 110px; }
 
   .project__body { display: flex; flex-direction: column; gap: 16px; padding: 24px 16px 8px; justify-content: center; flex: 1; }

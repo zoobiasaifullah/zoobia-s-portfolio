@@ -70,7 +70,7 @@ export const projects: Project[] = [
         { image: 'bucketize-welcome', alt: 'Bucketize welcome screen' },
         { image: 'bucketize-scan', alt: 'Scanning an index card' },
         { image: 'bucketize-tags', alt: 'AI-generated tags screen' },
-        { image: 'bucketize-bucket', alt: 'The organized Personas bucket' },
+        { image: 'home', alt: 'Bucketize home screen with recent buckets and recommended cards', zoom: 1.0165 },
       ],
     },
     nextTitle: 'Bucketize: passing down what past students learned',
