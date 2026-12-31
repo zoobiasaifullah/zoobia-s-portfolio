@@ -39,7 +39,7 @@ const { project: p, featured = false, index = 0 } = Astro.props;
     </div>
     <dl class="project__meta">
       <div><dt class="label">Role</dt><dd class="value">{p.role}</dd></div>
-      <div><dt class="label">Team</dt><dd class="value">{p.team}</dd></div>
+      {p.team && <div><dt class="label">Team</dt><dd class="value">{p.team}</dd></div>}
       <div><dt class="label">Timeline</dt><dd class="value">{p.timeline}</dd></div>
     </dl>
     <span class="link-btn project__cta" aria-hidden="true">Read case study <span class="arrow">→</span></span>
