@@ -11,11 +11,11 @@ export const k2PracticeGames: CaseStudy = {
   tags: ['UX research', 'EdTech', 'K–2 teachers'],
   meta: {
     role: 'UX Research Intern',
-    team: 'Mentored by a Senior UX Researcher',
     timeline: '4 weeks, Summer 2026',
     tools: 'Dovetail, Miro, Rally, Google Suite',
   },
   heroImage: 'amplify-thumbnail-goblin',
+  heroImageAlt: 'Practice game screen with a friendly goblin character above four slices of toast, each showing a letter',
   next: 'lyra',
   sections: [
     {
@@ -134,22 +134,7 @@ export const k2PracticeGames: CaseStudy = {
         },
         {
           t: 'p',
-          text: 'I shared this direction with product, design, curriculum and research stakeholders as a starting point to add on the product roadmap. It keeps the next step tied to what teachers told us about their classrooms, and gives the team a clear way to make the games a natural part of the school day.',
-        },
-      ],
-    },
-    {
-      number: '05',
-      title: 'Reflection',
-      blocks: [
-        {
-          t: 'quote',
-          text: 'Research and design matter most when they connect to what the business is trying to achieve.',
-          attribution: 'Biggest takeaway',
-        },
-        {
-          t: 'p',
-          text: 'The biggest thing I learned is that research and design do not stand on their own. They earn their place when they connect to a business goal. The team wanted more teachers to adopt the games and keep using them, so the most useful finding was not only what teachers said, but what it showed about getting the games used more. When I framed my recommendation around that goal and its impact for teachers and the team, the work became easier to act on. Next time I would learn the business goals even earlier, so the questions I ask and the directions I propose are tied to business impact from the start.',
+          text: 'I shared this direction with product, design, curriculum and research stakeholders as a starting point to add on the product roadmap. This would keep the next step tied to what teachers told us about their classrooms, and give the team a clear way to make the games a natural part of the school day.',
         },
       ],
     },
