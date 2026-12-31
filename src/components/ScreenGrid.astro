@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { findImage } from '../lib/assets';
+import type { ScreenSheet } from '../data/types';
+
+// Shows several landscape screens that live in one image file, each cropped into its own tile.
+interface Props { sheet: ScreenSheet; sizes: string; loading?: 'lazy' | 'eager'; }
+const { sheet, sizes, loading = 'lazy' } = Astro.props;
+const img = findImage(sheet.image);
+const pct = (n: number) => `${(n * 100).toFixed(3)}%`;
+---
+
+<div class="grid">
+  {
+    sheet.screens.map(({ x, y, alt }) => (
+      <div class="tile" style={`aspect-ratio:${sheet.width} / ${sheet.height}`}>
+        {img && (
+          <Image
+            src={img}
+            alt={alt}
+            widths={[800, 1200, 1536]}
+            sizes={sizes}
+            loading={loading}
+            decoding="async"
+            format="webp"
+            quality={85}
+            class="sheet"
+            style={`width:${pct(img.width / sheet.width)};left:${pct(-x / sheet.width)};top:${pct(-y / sheet.height)}`}
+          />
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 14px); width: 100%; }
+  .tile {
+    position: relative; overflow: hidden; border-radius: 6px; background: var(--surface-alt);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 4px 12px rgb(0 0 0 / 0.1);
+  }
+  .sheet { position: absolute; display: block; height: auto; max-width: none; }
+</style>

@@ -1,4 +1,5 @@
 import type { CaseStudy } from '../types';
+import { amplifyScreens } from '../projects';
 
 // NDA reminder: keep this page free of participant counts, product or people names beyond what is here,
 // usage metrics and strategy. Full findings stay confidential.
@@ -14,8 +15,7 @@ export const k2PracticeGames: CaseStudy = {
     timeline: '4 weeks, Summer 2026',
     tools: 'Dovetail, Miro, Rally, Google Suite',
   },
-  heroImage: 'amplify-thumbnail-goblin',
-  heroImageAlt: 'Practice game screen with a friendly goblin character above four slices of toast, each showing a letter',
+  heroSheet: amplifyScreens,
   next: 'lyra',
   sections: [
     {
