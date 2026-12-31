@@ -28,6 +28,14 @@ export interface Section {
   blocks: Block[];
 }
 
+// Several same-size screens inside one image. x/y = top-left corner of each screen, in image pixels.
+export interface ScreenSheet {
+  image: string;
+  width: number;
+  height: number;
+  screens: { x: number; y: number; alt: string }[];
+}
+
 export interface CaseStudy {
   slug: string;
   tint: Tint;
@@ -36,8 +44,7 @@ export interface CaseStudy {
   lede: string;
   tags: string[];
   meta: { role: string; team?: string; timeline: string; tools: string };
-  heroImage?: string;
-  heroImageAlt?: string;
+  heroSheet?: ScreenSheet;
   sections: Section[];
   next: string; // slug of the next case study
 }
@@ -51,7 +58,7 @@ export interface Project {
   team?: string;
   timeline: string;
   tint: Tint;
-  thumb: { kind: 'browser'; image: string; alt: string } | { kind: 'screens'; images: { image: string; alt: string }[] };
+  thumb: { kind: 'browser'; sheet: ScreenSheet } | { kind: 'screens'; images: { image: string; alt: string }[] };
   nextTitle: string;
   nextSummary: string;
 }
