@@ -58,7 +58,7 @@ export interface Project {
   team?: string;
   timeline: string;
   tint: Tint;
-  thumb: { kind: 'browser'; sheet: ScreenSheet } | { kind: 'screens'; images: { image: string; alt: string }[] };
+  thumb: { kind: 'browser'; sheet: ScreenSheet } | { kind: 'screens'; images: { image: string; alt: string; zoom?: number }[] };
   nextTitle: string;
   nextSummary: string;
 }
