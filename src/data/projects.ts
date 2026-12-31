@@ -1,4 +1,16 @@
-import type { Project } from './types';
+import type { Project, ScreenSheet } from './types';
+
+export const amplifyScreens: ScreenSheet = {
+  image: 'AmplifyReadingK–2_Overview_Section1-2a-1-3-1536x995',
+  width: 604,
+  height: 334,
+  screens: [
+    { x: 140, y: 95, alt: 'Practice game with a green goblin and letter sounds on slices of toast' },
+    { x: 793, y: 95, alt: 'Tube Tales level select screen with a hamster astronaut' },
+    { x: 140, y: 475, alt: 'Reading passage with a question about which character a pronoun refers to' },
+    { x: 793, y: 475, alt: 'Word building game with letter tiles spelling "mat"' },
+  ],
+};
 
 // Homepage cards + "Next case study" blocks. Order = order on the page.
 export const projects: Project[] = [
@@ -13,8 +25,7 @@ export const projects: Project[] = [
     tint: 'blue',
     thumb: {
       kind: 'browser',
-      image: 'amplify-thumbnail-goblin',
-      alt: 'Practice game screen with a friendly goblin character and letters on slices of toast',
+      sheet: amplifyScreens,
     },
     nextTitle: 'How might we design for connection in early digital learning?',
     nextSummary:
